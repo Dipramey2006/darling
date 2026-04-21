@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Girlfriend? 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --rose: #e8435a;
+      --rose-light: #f7c5cd;
+      --rose-dark: #b02d42;
+      --cream: #fdf6f0;
+      --petal: #fce8ec;
+      --gold: #c9956a;
+      --text: #2a1a1f;
+      --text-muted: #8c6672;
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 20%, #fce0e6 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, #fde8d0 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 10%, #fce8ec 0%, transparent 40%);
+      z-index: 0;
+    }
+
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0%   { transform: translateY(-40px) rotate(0deg) scale(1); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(110vh) rotate(540deg) scale(0.7); opacity: 0; }
+    }
+
+    .card {
+      position: relative; z-index: 10;
+      background: white;
+      border-radius: 32px;
+      padding: 60px 56px 52px;
+      max-width: 520px;
+      width: calc(100% - 48px);
+      text-align: center;
+      box-shadow:
+        0 2px 4px rgba(232,67,90,0.04),
+        0 8px 24px rgba(232,67,90,0.08),
+        0 32px 64px rgba(232,67,90,0.10);
+      border: 1px solid rgba(232,67,90,0.10);
+      animation: cardIn 0.8s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(32px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--rose), transparent);
+      border-radius: 2px;
+    }
+
+    .heart-icon {
+      font-size: 56px;
+      display: block;
+      margin: 0 auto 24px;
+      animation: heartbeat 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px rgba(232,67,90,0.3));
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      14%      { transform: scale(1.18); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.1); }
+      56%      { transform: scale(1); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(26px, 5vw, 34px);
+      color: var(--text);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      font-weight: 300;
+      letter-spacing: 0.2px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-yes {
+      background: var(--rose);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      padding: 15px 40px;
+      font-size: 17px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(232,67,90,0.35);
+      letter-spacing: 0.2px;
+    }
+    .btn-yes:hover {
+      background: var(--rose-dark);
+      transform: scale(1.05) translateY(-1px);
+      box-shadow: 0 8px 28px rgba(232,67,90,0.45);
+    }
+    .btn-yes:active { transform: scale(0.97); }
+
+    .btn-no {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid #e0cdd1;
+      border-radius: 100px;
+      padding: 13px 32px;
+      font-size: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-no:hover { border-color: #c9a5ad; color: var(--text); }
+
+    .taunt {
+      margin-top: 22px;
+      min-height: 26px;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--rose);
+      font-weight: 400;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .taunt.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dots {
+      display: flex; gap: 6px; justify-content: center;
+      margin-bottom: 28px;
+    }
+    .dots span {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--rose-light);
+    }
+    .dots span:nth-child(2) { background: var(--rose); opacity: 0.6; }
+
+    #yes-view {
+      display: none;
+      animation: cardIn 0.6s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .yes-emoji {
+      font-size: 72px;
+      display: block;
+      margin: 0 auto 24px;
+      animation: bigHeartbeat 1.2s ease-in-out infinite;
+    }
+    @keyframes bigHeartbeat {
+      0%,100% { transform: scale(1) rotate(-3deg); }
+      50%      { transform: scale(1.15) rotate(3deg); }
+    }
+    .yes-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: var(--rose);
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+    .yes-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .confetti-row {
+      font-size: 28px;
+      letter-spacing: 8px;
+      animation: confettiBounce 1s ease-in-out infinite alternate;
+    }
+    @keyframes confettiBounce {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-6px); }
+    }
+
+    .heart-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 18px;
+      animation: particleUp 1.4s ease-out forwards;
+    }
+    @keyframes particleUp {
+      0%   { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(-120px) scale(0.4) rotate(30deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div id="question-view">
+      <span class="heart-icon">💌</span>
+      <div class="dots"><span></span><span></span><span></span></div>
+      <h1>Will you be my Girlfriend?</h1>
+      <p class="subtitle">Ek baar socho, phir answer karo 🌹</p>
+
+      <div class="buttons">
+        <button class="btn-yes" id="yesBtn">Yes 💖</button>
+        <button class="btn-no" id="noBtn">No 😢</button>
+      </div>
+
+      <p class="taunt" id="taunt"></p>
+    </div>
+
+    <div id="yes-view">
+      <span class="yes-emoji">🥰</span>
+      <h1 class="yes-title">Yayyyy!! I knew it!</h1>
+      <p class="yes-sub">Sahi decision liya tune 💝 Tera dil bhi jaanta tha...</p>
+      <div class="confetti-row">❤️ 🌹 💌 🎀 💕</div>
+    </div>
+  </div>
+
+  <script>
+    const petalEmojis = ['🌸','🌺','🌹','💮','🏵️'];
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = petalEmojis[i % petalEmojis.length];
+      p.style.cssText = `left:${Math.random()*100}vw;font-size:${10+Math.random()*14}px;animation-duration:${7+Math.random()*8}s;animation-delay:${-Math.random()*10}s;`;
+      document.body.appendChild(p);
+    }
+
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn  = document.getElementById('noBtn');
+    const taunt  = document.getElementById('taunt');
+
+    const taunts = [
+      "mujhe chod ke jayengi kya? 😭",
+      "Galti mat karna... 🥺",
+      "Seriously ab bhi no?? 😤",
+      "Okay fine... roo leti hoon 😭",
+      "Tera dil bol raha hai haan 💔",
+      "Last chance hai yaar... 👁️👁️",
+      "Main wait kar rahi hoon 🥺❤️",
+    ];
+
+    let firstHover = true;
+    let clickCount = 0;
+    let teleportOn = false;
+    let yesFontSize = 17;
+
+    function showTaunt(msg) {
+      taunt.classList.remove('visible');
+      void taunt.offsetWidth;
+      taunt.textContent = msg;
+      taunt.classList.add('visible');
+    }
+
+    function moveNo() {
+      const bw = noBtn.offsetWidth + 20;
+      const bh = noBtn.offsetHeight + 20;
+      const x = Math.random() * (window.innerWidth - bw);
+      const y = Math.random() * (window.innerHeight - bh);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top  = y + 'px';
+      noBtn.style.margin = '0';
+      noBtn.style.zIndex = '200';
+    }
+
+    function growYes() {
+      yesFontSize = Math.min(yesFontSize + 3, 28);
+      const pad  = Math.round(yesFontSize * 0.85);
+      const padX = Math.round(yesFontSize * 2.2);
+      yesBtn.style.fontSize = yesFontSize + 'px';
+      yesBtn.style.padding  = `${pad}px ${padX}px`;
+    }
+
+    function spawnHearts(x, y, emoji, count) {
+      emoji = emoji || '❤️'; count = count || 6;
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart-particle';
+        h.textContent = emoji;
+        h.style.left = (x + (Math.random()-0.5)*100) + 'px';
+        h.style.top  = (y + (Math.random()-0.5)*60)  + 'px';
+        h.style.animationDelay = (i * 0.08) + 's';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1600);
+      }
+    }
+
+    noBtn.addEventListener('mouseenter', function() {
+      if (firstHover) {
+        firstHover = false;
+        showTaunt("mujhe chod ke jayengi kya? 😭");
+      } else if (teleportOn) {
+        moveNo();
+      }
+    });
+
+    noBtn.addEventListener('click', function() {
+      teleportOn = true;
+      showTaunt(taunts[Math.min(clickCount + 1, taunts.length - 1)]);
+      clickCount++;
+      growYes();
+      const r = noBtn.getBoundingClientRect();
+      spawnHearts(r.left + r.width/2, r.top + r.height/2, '💔', 5);
+      moveNo();
+    });
+
+    yesBtn.addEventListener('click', function() {
+      const r = yesBtn.getBoundingClientRect();
+      for (let i = 0; i < 10; i++) {
+        setTimeout(function() {
+          spawnHearts(
+            r.left + r.width/2  + (Math.random()-0.5)*200,
+            r.top  + r.height/2 + (Math.random()-0.5)*100,
+            ['❤️','💖','🌹','💌'][i % 4], 4
+          );
+        }, i * 80);
+      }
+      setTimeout(function() {
+        document.getElementById('question-view').style.display = 'none';
+        document.getElementById('yes-view').style.display = 'block';
+      }, 350);
+    });
+  </script>
+</body>
+</html>
